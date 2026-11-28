@@ -76,36 +76,79 @@
   }
 
   /* About: the tile's photo flies into the panel's portrait (and back on close),
-     so it reads as the same picture. */
+     so it reads as one picture moving rather than two.
+     - The tile's own photo and text step aside while the photo is away, so
+       there's never a second copy left behind.
+     - The flying copy starts and ends looking exactly like the box it's
+       leaving: same crop, corner radius, hover zoom and dark fade.
+     - The portrait is only revealed once its image has loaded. */
+  var flightId = 0;
   function flyPhoto(panel, tile, opening, duration, easing) {
+    var id = ++flightId;
     var from = tile.querySelector('.tile-bg img');
     var portrait = panel.querySelector('.portrait');
     if (!from || !portrait) return;
+    var pimg = portrait.querySelector('img');
     var a = tile.getBoundingClientRect();
     var b = portrait.getBoundingClientRect();
     var ra = getComputedStyle(tile).borderTopLeftRadius;
     var rb = getComputedStyle(portrait).borderTopLeftRadius;
-    var start = opening ? a : b, end = opening ? b : a;
+    var zoom = opening ? getComputedStyle(from).transform : 'none';
+
     var layer = document.createElement('div');
     layer.className = 'photo-flight';
     layer.setAttribute('aria-hidden', 'true');
     var img = document.createElement('img');
     img.alt = '';
-    img.src = from.currentSrc || from.src;
+    img.src = (pimg && pimg.complete && pimg.naturalWidth) ? pimg.currentSrc : (from.currentSrc || from.src);
+    var shade = document.createElement('div');
+    shade.className = 'photo-flight__shade';
     layer.appendChild(img);
+    layer.appendChild(shade);
     document.body.appendChild(layer);
+
     portrait.style.visibility = 'hidden';
+    tile.classList.add('is-away');
+
     var box = function (r, radius) {
       return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: radius };
     };
-    var anim = layer.animate(
-      [box(start, opening ? ra : rb), box(end, opening ? rb : ra)],
-      { duration: duration, easing: easing, fill: 'forwards' }
-    );
-    function done() { portrait.style.visibility = ''; layer.remove(); }
+    var timing = { duration: duration, easing: easing, fill: 'forwards' };
+    var anim = layer.animate(opening ? [box(a, ra), box(b, rb)] : [box(b, rb), box(a, ra)], timing);
+    var anims = [anim];
+    if (zoom && zoom !== 'none') anims.push(img.animate([{ transform: zoom }, { transform: 'none' }], timing));
+    // The tile's dark fade melts away on the way out and returns on the way back.
+    anims.push(shade.animate(
+      opening ? [{ opacity: 1 }, { opacity: 0, offset: .55 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }],
+      timing
+    ));
+
+    // Cancel events arrive a moment later, after a newer flight may have
+    // started, so only the latest flight touches the portrait and the tile.
+    var finished = false;
+    function reveal() {
+      layer.remove();
+      if (id !== flightId) return;
+      portrait.style.visibility = '';
+      if (!opening) tile.classList.remove('is-away');
+    }
+    function done() {
+      if (finished) return;
+      finished = true;
+      if (opening && pimg && !pimg.complete) {
+        pimg.addEventListener('load', reveal, { once: true });
+        pimg.addEventListener('error', reveal, { once: true });
+      } else {
+        reveal();
+      }
+    }
     anim.onfinish = done;
-    anim.oncancel = done;
-    running.push(anim);
+    anim.oncancel = function () {
+      finished = true;
+      layer.remove();
+      if (id === flightId) portrait.style.visibility = '';
+    };
+    Array.prototype.push.apply(running, anims);
   }
 
   function open(id, animate) {
@@ -122,9 +165,11 @@
     board.inert = true;
 
     var tile = tileFor(id);
+    // The About tile's photo lives in the panel while it's open.
+    if (tile && panel.querySelector('.portrait')) tile.classList.add('is-away');
     if (animate && tile && canAnimate && !reduce.matches) {
       var inner = panel.querySelector('.detail-in');
-      flyPhoto(panel, tile, true, 600, EASE);
+      flyPhoto(panel, tile, true, 640, 'cubic-bezier(.32,.72,0,1)');
       running.push(panel.animate(
         [{ clipPath: fromRect(panel, tile), opacity: .5 }, { clipPath: FULL, opacity: 1 }],
         { duration: 560, easing: EASE }
@@ -148,6 +193,7 @@
     function done() {
       panel.hidden = true;
       details.classList.remove('is-open', 'is-closing');
+      if (tile) tile.classList.remove('is-away');
     }
     root.classList.remove('locked');
     board.inert = false;
@@ -158,7 +204,7 @@
     if (animate && tile && canAnimate && !reduce.matches) {
       details.classList.add('is-closing');
       var shut = fromRect(panel, tile);
-      flyPhoto(panel, tile, false, 420, 'cubic-bezier(.5,0,.3,1)');
+      flyPhoto(panel, tile, false, 480, 'cubic-bezier(.4,0,.2,1)');
       var anim = panel.animate(
         [{ clipPath: FULL, opacity: 1 }, { clipPath: shut, opacity: 1, offset: .7 }, { clipPath: shut, opacity: 0 }],
         { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)' }
