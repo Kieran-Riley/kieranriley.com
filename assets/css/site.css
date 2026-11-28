@@ -134,6 +134,8 @@ a { color: inherit; }
   padding: 4px 6px 2px 8px;
 }
 .top-meta { display: flex; align-items: center; gap: 14px; }
+/* The name is the page's main heading; it looks like the logo */
+.brand { margin: 0; font-size: inherit; line-height: 1; }
 .logo {
   font-weight: 650;
   font-size: 1.125rem;
@@ -243,15 +245,15 @@ a { color: inherit; }
   background: linear-gradient(180deg, rgba(13,13,14,.18) 0%, rgba(13,13,14,0) 20%, rgba(13,13,14,0) 40%, rgba(13,13,14,.74) 64%, rgba(13,13,14,.95) 100%);
 }
 .hero-body { position: relative; z-index: 1; }
-.hero h1 {
+.hero .headline {
   font-size: clamp(1.7rem, 9.2cqw, 3.4rem);
   line-height: 1.04;
   font-weight: 600;
   letter-spacing: -0.04em;
 }
-.hero h1 .line { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
-.hero h1 .line > span { display: block; }
-.hero h1 .dim { color: #c3c4ca; }
+.hero .headline .line { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.hero .headline .line > span { display: block; }
+.hero .headline .dim { color: #c3c4ca; }
 .sub { margin-top: 16px; max-width: 40ch; font-size: .9375rem; color: var(--on-black); opacity: .9; }
 /* "Work with me" in the hero: a light button on the photo in both modes.
    It opens the Get in touch panel. Scoped to .hero to win over the base .btn. */
@@ -351,7 +353,7 @@ a { color: inherit; }
       "agents agents agents contact contact contact";
   }
   .hero-bg img { object-position: 50% 44%; }
-  .hero h1 { font-size: clamp(2rem, 7cqw, 3.6rem); }
+  .hero .headline { font-size: clamp(2rem, 7cqw, 3.6rem); }
 }
 
 /* ---------- Desktop: everything on one screen ---------- */
@@ -382,8 +384,8 @@ a { color: inherit; }
   .hero-bg::after {
     background: linear-gradient(180deg, rgba(13,13,14,.2) 0%, rgba(13,13,14,0) 18%, rgba(13,13,14,0) 44%, rgba(13,13,14,.72) 66%, rgba(13,13,14,.95) 100%);
   }
-  .hero h1 { font-size: clamp(1.5rem, min(8.3cqw, 6.4cqh), 3.8rem); }
-  .hero h1 .line { white-space: nowrap; }
+  .hero .headline { font-size: clamp(1.5rem, min(8.3cqw, 6.4cqh), 3.8rem); }
+  .hero .headline .line { white-space: nowrap; }
   .sub { font-size: clamp(.875rem, 2.9cqw, 1.0625rem); margin-top: clamp(10px, 2.2cqh, 20px); max-width: 44ch; }
   .hero-cta { margin-top: clamp(14px, 2.6cqh, 24px); }
 
@@ -562,7 +564,7 @@ html.js .detail {
 
 html.js .top { animation: fade 1s ease backwards; }
 html.js .tile { animation: rise .8s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
-html.js .hero h1 .line > span { animation: lineup 1s var(--ease) backwards; animation-delay: calc(.3s + var(--l, 0) * 90ms); }
+html.js .hero .headline .line > span { animation: lineup 1s var(--ease) backwards; animation-delay: calc(.3s + var(--l, 0) * 90ms); }
 html.js .hero-bg img { animation: zoom 1.8s var(--ease) backwards; }
 html.js .sub { animation: rise .9s var(--ease) backwards; animation-delay: .75s; }
 html.js .hero-cta { animation: rise .9s var(--ease) backwards; animation-delay: .9s; }

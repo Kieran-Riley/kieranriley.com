@@ -1,17 +1,17 @@
 <!doctype html>
 <!--
-  Hello, fellow source-code reader.
+  Oi. What are you doing in here?
 
-  If you're in here, you're probably checking whether I used AI to build this.
-  I did. Quite a lot of it, actually.
+  Let me guess: you're checking whether I used AI to build this.
+  Busted. I did. Loads of it.
 
-  I told it what I wanted, pushed back when it got things wrong, made the
-  calls on design and copy, and reviewed every change before it went live.
-  That's pretty much the job now: AI writes a lot of the code, and an
-  experienced developer makes sure it's the right code.
+  I told it what I wanted, argued with it when it got things wrong, made the
+  calls on design and copy, and checked every change before it went live.
+  Turns out that's the job now: AI writes a lot of the code, and someone who
+  knows what they're doing makes sure it's the right code.
 
-  If that's how you're building too and you'd like a hand, you know where
-  to find me: https://www.linkedin.com/in/kieran-riley-b76283166/
+  Building something with AI yourself and want a hand? Close this tab and
+  message me instead: https://www.linkedin.com/in/kieran-riley-b76283166/
 
   Kieran
 -->
@@ -20,7 +20,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kieran Riley | Freelance Software Developer in Newcastle</title>
-<meta name="description" content="I’m Kieran, a full-stack developer in Newcastle with about six years’ experience at startups and scale-ups. I help people build new software, finish apps started with AI, and update older systems.">
+<meta name="description" content="Kieran Riley is a freelance full-stack software developer in Newcastle, UK, with about six years’ experience at startups and scale-ups. I help people build new software, finish apps started with AI, and update older systems.">
 <link rel="canonical" href="https://kieranriley.com/">
 <meta name="author" content="Kieran Riley">
 <meta name="theme-color" content="#f6f6f4">
@@ -30,13 +30,16 @@
 <meta property="og:site_name" content="Kieran Riley">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Kieran Riley | Freelance Software Developer in Newcastle">
-<meta property="og:description" content="Software developer. Product thinker. Here to help you build what’s next.">
+<meta property="og:description" content="Kieran Riley, freelance software developer in Newcastle. Software developer. Product thinker. Here to help you build what’s next.">
 <meta property="og:url" content="https://kieranriley.com/">
 <meta property="og:image" content="https://kieranriley.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kieran Riley looking out over a city at sunset">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kieran Riley | Freelance Software Developer in Newcastle">
+<meta name="twitter:image" content="https://kieranriley.com/og-image.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
@@ -55,23 +58,43 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "https://kieranriley.com/",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://kieranriley.com/#person",
-    "name": "Kieran Riley",
-    "jobTitle": "Full-stack software developer",
-    "url": "https://kieranriley.com/",
-    "image": "https://kieranriley.com/assets/img/kr-square-900.jpg",
-    "address": { "@type": "PostalAddress", "addressLocality": "Newcastle upon Tyne", "addressCountry": "GB" },
-    "knowsAbout": ["Full-stack software development", "React", "React Native", "Python", "Django", "AI-assisted development"],
-    "sameAs": [
-      "https://www.linkedin.com/in/kieran-riley-b76283166/",
-      "https://github.com/kieran-riley",
-      "https://www.instagram.com/kieran.riley_/"
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kieranriley.com/#website",
+      "url": "https://kieranriley.com/",
+      "name": "Kieran Riley",
+      "inLanguage": "en-GB",
+      "publisher": { "@id": "https://kieranriley.com/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://kieranriley.com/#profile",
+      "url": "https://kieranriley.com/",
+      "name": "Kieran Riley | Freelance Software Developer in Newcastle",
+      "isPartOf": { "@id": "https://kieranriley.com/#website" },
+      "mainEntity": { "@id": "https://kieranriley.com/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://kieranriley.com/#person",
+      "name": "Kieran Riley",
+      "givenName": "Kieran",
+      "familyName": "Riley",
+      "jobTitle": "Full-stack software developer",
+      "description": "Freelance full-stack software developer in Newcastle, UK, helping people build new software, finish apps started with AI and update older systems.",
+      "url": "https://kieranriley.com/",
+      "image": "https://kieranriley.com/assets/img/kr-square-900.jpg",
+      "address": { "@type": "PostalAddress", "addressLocality": "Newcastle upon Tyne", "addressCountry": "GB" },
+      "knowsAbout": ["Full-stack software development", "React", "React Native", "Python", "Django", "AI-assisted development"],
+      "memberOf": { "@type": "Organization", "name": "agentsdotne.uk", "url": "https://agentsdotne.uk" },
+      "sameAs": [
+        "https://www.linkedin.com/in/kieran-riley-b76283166/",
+        "https://github.com/kieran-riley",
+        "https://www.instagram.com/kieran.riley_/"
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -81,7 +104,7 @@
 <div class="board" id="board">
 
   <header class="top">
-    <a class="logo" href="/" aria-label="Kieran Riley, home">Kieran Riley<span>.</span></a>
+    <h1 class="brand"><a class="logo" href="/">Kieran Riley<span>.</span></a></h1>
     <div class="top-meta">
       <p class="where">Software developer in Newcastle</p>
       <button class="theme" type="button" hidden aria-label="Switch to dark mode">
@@ -94,15 +117,15 @@
   <section class="tile hero" aria-labelledby="hero-h">
     <picture class="hero-bg">
       <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1086.webp 1086w" sizes="(min-width: 1024px) 42vw, 100vw">
-      <img src="assets/img/hero-1086.jpg" alt="Kieran on a rooftop at dusk, looking out over a lit city" width="1086" height="1448" fetchpriority="high" data-intro-target>
+      <img src="assets/img/hero-1086.jpg" alt="Kieran Riley on a rooftop at dusk, looking out over a lit city" width="1086" height="1448" fetchpriority="high" data-intro-target>
     </picture>
     <div class="hero-body">
-      <h1 id="hero-h">
+      <h2 id="hero-h" class="headline">
         <span class="line" style="--l:0"><span>Software developer.</span></span>
         <span class="line" style="--l:1"><span>Product thinker.</span></span>
         <span class="line dim" style="--l:2"><span>Here to help you</span></span>
         <span class="line dim" style="--l:3"><span>build what’s next.</span></span>
-      </h1>
+      </h2>
       <p class="sub">New idea, something you’ve started with AI, or a system that’s showing its age. I can help with the next step.</p>
       <p class="hero-cta"><a class="btn btn--hero" href="#contact" data-open>Work with me</a></p>
     </div>
@@ -132,7 +155,7 @@
   <article class="tile t-about" style="--i:1" data-tilt>
     <picture class="tile-bg">
       <source type="image/webp" srcset="assets/img/kr-600.webp 600w, assets/img/kr-1000.webp 1000w" sizes="(min-width: 1024px) 30vw, 100vw">
-      <img src="assets/img/kr-1000.jpg" alt="" width="1000" height="1401">
+      <img src="assets/img/kr-1000.jpg" alt="Kieran Riley" width="1000" height="1401">
     </picture>
     <h2><a href="#about" data-open>About me</a></h2>
     <p>Full-stack developer for about six years.</p>
@@ -167,7 +190,7 @@
         <h2 id="ai-h">Take your AI-built app <span class="dim">further.</span></h2>
         <p class="lede">Built something with Lovable, Replit, Bolt, Cursor or Codex? I’ll help you get it ready for real users.</p>
         <p>You can keep using your AI tools. I can review your changes, guide you, or take on the tricky bits.</p>
-        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
+        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="me noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
       </div>
       <div>
         <ul class="rows">
@@ -188,7 +211,7 @@
       <div>
         <h2 id="new-h">Build something <span class="dim">new.</span></h2>
         <p class="lede">From idea to working software. We work out what’s worth building first, then I build it properly.</p>
-        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
+        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="me noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
       </div>
       <ul class="rows">
         <li>Websites and web apps</li>
@@ -205,7 +228,7 @@
       <div>
         <h2 id="modernise-h">Modernise existing <span class="dim">software.</span></h2>
         <p class="lede">Bring older systems up to date without losing the things that already work.</p>
-        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
+        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="me noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
       </div>
       <ul class="rows">
         <li>Rebuilding dated interfaces</li>
@@ -223,7 +246,7 @@
         <h2 id="advice-h" class="wide">Build independently, <span class="dim">with expert support.</span></h2>
         <p class="lede">Building your own software with AI doesn’t mean you have to figure everything out alone.</p>
         <p>Whether you’ve built something with Lovable, Replit, Codex or another AI development tool, I can help you deploy, maintain and improve your application as it grows.</p>
-        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
+        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="me noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
       </div>
       <div>
         <ul class="rows">
@@ -244,7 +267,7 @@
       <div>
         <picture class="portrait">
           <source type="image/webp" srcset="assets/img/kr-600.webp 600w, assets/img/kr-1000.webp 1000w" sizes="(min-width: 960px) 400px, 90vw">
-          <img src="assets/img/kr-1000.jpg" alt="Kieran working at a laptop" width="1000" height="1401" loading="lazy">
+          <img src="assets/img/kr-1000.jpg" alt="Kieran Riley working at a laptop" width="1000" height="1401" loading="lazy">
         </picture>
       </div>
       <div>
@@ -281,8 +304,8 @@
       <div>
         <h2 id="contact-h">Get in <span class="dim">touch.</span></h2>
         <p class="lede">The easiest way to reach me is a message on LinkedIn. I’ll get back to you within two working days.</p>
-        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
-        <p class="also">Also on <a class="text-link" href="https://github.com/kieran-riley" target="_blank" rel="noopener">GitHub<span class="vh"> (opens in a new tab)</span></a> and <a class="text-link" href="https://www.instagram.com/kieran.riley_/" target="_blank" rel="noopener">Instagram<span class="vh"> (opens in a new tab)</span></a>.</p>
+        <p><a class="btn" href="https://www.linkedin.com/in/kieran-riley-b76283166/" target="_blank" rel="me noopener">Message me on LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
+        <p class="also">Also on <a class="text-link" href="https://github.com/kieran-riley" target="_blank" rel="me noopener">GitHub<span class="vh"> (opens in a new tab)</span></a> and <a class="text-link" href="https://www.instagram.com/kieran.riley_/" target="_blank" rel="me noopener">Instagram<span class="vh"> (opens in a new tab)</span></a>.</p>
       </div>
       <div>
         <h3>Useful things to mention</h3>
