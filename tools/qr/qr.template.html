@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect | Kieran Riley</title>
+<!-- A tool for events: show a QR code so people can connect. Not for search results. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Connect">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/qr.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/qr.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <a class="logo" href="/">Kieran Riley<span>.</span></a>
+    <p class="hint">Point your camera at the code</p>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="Links">
+    <div class="tabs" role="tablist">
+<!--TABS-->
+    </div>
+  </nav>
+
+  <div class="panels">
+<!--PANELS-->
+  </div>
+
+  <footer class="actions">
+    <button class="action" type="button" data-share hidden>Share link</button>
+    <button class="action" type="button" data-copy hidden>Copy link</button>
+    <p class="status" data-status role="status" aria-live="polite"></p>
+  </footer>
+</main>
+<script src="/assets/js/qr.js" defer></script>
+</body>
+</html>

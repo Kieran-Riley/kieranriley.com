@@ -22,6 +22,14 @@ It's skipped when the visitor prefers reduced motion or arrives on a panel link,
 
 **Light and dark mode** follow the visitor's device setting. The round button in the header lets them switch, and their choice is remembered on that device.
 
+## Events QR page (`/qr`)
+
+`kieranriley.com/qr` is a phone tool for events: a big QR code with tabs for LinkedIn, the website, GitHub, Instagram and agentsdotne.uk. Swipe or tap to switch; it remembers the last tab, keeps the screen awake while open, and has Share and Copy buttons.
+
+After one visit it also works offline, and you can add it to your home screen ("Add to Home Screen" in Safari) to open it like an app. It's hidden from search engines.
+
+The codes are drawn into `qr.html` ahead of time. To change a link, edit `tools/qr/build.py` and follow the steps at the top of that file.
+
 ## Files
 
 | Path                     | What it is                                                                 |
